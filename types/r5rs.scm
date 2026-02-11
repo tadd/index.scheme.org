@@ -932,6 +932,9 @@ The effect of assigning (through the use of eval) a variable bound in a scheme-r
   (signature lambda ((integer? version)) environment)
   (desc . "Version must be the exact integer 5, corresponding to this revision of the Scheme report (the Revised5 Report on Scheme).
 Null-environment returns a specifier for an environment that is empty except for the (syntactic) bindings for all syntactic keywords defined in this report that are either required or both optional and supported by the implementation."))
+ ((name . "interaction-environment")
+  (signature lambda () environment)
+  (desc . "This procedure returns a specifier for the environment that contains implementation-defined bindings, typically a superset of those listed in the report. The intent is that this procedure will return the environment in which the implementation would evaluate expressions dynamically typed by the user."))
  ((name . "sqrt")
   (signature lambda ((number? z)) number?)
   (tags pure)
